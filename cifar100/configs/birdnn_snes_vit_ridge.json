@@ -1,0 +1,10 @@
+{
+  "coordinate_mode": "class_directions",
+  "whiten_contrast": true,
+  "top_k": 49152,
+  "population": 12,
+  "batch_size": 768,
+  "sigma": 0.25,
+  "blocks": 2,
+  "recovery_weight": 0.45
+}

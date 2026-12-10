@@ -20,14 +20,14 @@ def main(argv=None):
     method_parser.add_argument('--method')
     method = method_parser.parse_known_args(raw)[0].method
     if method == 'heuristics':
-        parser.add_argument('--algorithm', required=True, choices=['adam','differential_evolution'])
+        parser.add_argument('--algorithm', required=True, choices=['adam','differential_evolution','birdnn_snes'])
         group = parser.add_mutually_exclusive_group()
         group.add_argument('--selection'); group.add_argument('--parameters', nargs='+')
         parser.add_argument('--algorithm-config')
         parser.add_argument('--seed', type=int, default=0)
         parser.add_argument('--training-data', choices=['train','diagnostic'])
         parser.add_argument('--steps', type=int); parser.add_argument('--learning-rate', type=float)
-        parser.add_argument('--eval-every', type=int, default=100)
+        parser.add_argument('--eval-every', type=int, default=argparse.SUPPRESS)
         parser.add_argument('--max-evaluations', type=int, default=41)
         parser.add_argument('--radius', type=float, default=0.01)
         parser.add_argument('--objective', choices=['score','accuracy','cross_entropy'], default='score')
@@ -48,10 +48,13 @@ def main(argv=None):
     args = vars(parser.parse_args(raw))
     method = args.pop('method')
     if method == 'heuristics':
-        from cifar100.heuristics.runner import run
+        if args['algorithm'] == 'birdnn_snes' and 'eval_every' in args:
+            parser.error('--eval-every applies to Adam; birdnn_snes checks generation champions')
         for key in ('selection','algorithm_config'):
             if args[key]:
                 args[key] = json.loads(Path(args[key]).read_text())
+                if args['algorithm'] == 'birdnn_snes' and not isinstance(args[key], dict):
+                    parser.error(f'--{key.replace("_", "-")} expects a JSON object')
         config = args['algorithm_config'] or {}
         for key in ('steps','learning_rate'):
             value = args.pop(key)
@@ -60,6 +63,7 @@ def main(argv=None):
                     parser.error(f'--{key.replace("_", "-")} is Adam-only')
                 config[key] = value
         args['algorithm_config'] = config
+        from cifar100.heuristics.runner import run
     else:
         from cifar100.weightcode_astra.runner import run
     print(run(**args))

@@ -23,28 +23,48 @@ def run(task, output, *, algorithm, initial_checkpoint=None, selection=None, par
     task = task if isinstance(task, RepairTask) else RepairTask(task)
     if type(batch_size) is not int or batch_size < 1 or type(seed) is not int or seed < 0:
         raise ValueError('Positive batch size and nonnegative seed required')
-    if algorithm not in ('adam','differential_evolution'):
+    if algorithm not in ('adam','differential_evolution','birdnn_snes'):
         raise ValueError('Unknown algorithm')
     if objective not in ('score','accuracy','cross_entropy'):
         raise ValueError('Unknown objective')
+    if algorithm == 'birdnn_snes':
+        from .birdnn_snes import validate_config
+        algorithm_config = validate_config(algorithm_config)
+        if type(max_evaluations) is not int or max_evaluations < 1:
+            raise ValueError('birdnn_snes requires a positive integer evaluation budget')
+        if isinstance(radius, bool) or not math.isfinite(radius) or radius <= 0:
+            raise ValueError('birdnn_snes requires a positive finite radius')
+        if training_data is None:
+            training_data = 'diagnostic'
+        if training_data not in ('train', 'diagnostic'):
+            raise ValueError('birdnn_snes requires training_data=train|diagnostic')
     model, processor = task.starting_model(initial_checkpoint)
     if algorithm == 'adam':
         if training_data not in ('train','diagnostic') or type(eval_every) is not int or eval_every < 1:
             raise ValueError('Adam requires training_data=train|diagnostic and positive eval_every')
         plan = AdamTraining(model, selection=selection, parameters=parameters, config=algorithm_config, device=device)
-    else:
+    elif algorithm == 'differential_evolution':
         plan = WeightSearch(model, selection=selection, parameters=parameters, algorithm_config=algorithm_config,
                             radius=radius, max_evaluations=max_evaluations, seed=seed)
     config = {'method': 'heuristics', 'algorithm': algorithm, 'task': str(task.root),
         'task_sha256': sha256(task.root / 'task.json'), 'data_root': str(task.data.root),
         'data_identity': task.data.identity, 'initial_checkpoint': str(initial_checkpoint) if initial_checkpoint else None,
         'training_data': training_data, 'batch_size': batch_size, 'device': str(device), 'seed': seed,
-        'algorithm_config': plan.config, 'eval_every': eval_every if algorithm == 'adam' else None,
+        'algorithm_config': algorithm_config if algorithm == 'birdnn_snes' else plan.config, 'eval_every': eval_every if algorithm == 'adam' else None,
         'max_evaluations': max_evaluations if algorithm != 'adam' else None,
         'radius': radius if algorithm != 'adam' else None, 'objective': objective if algorithm != 'adam' else 'training_cross_entropy'}
     with run_directory(output, config) as root:
         (root / 'logs').mkdir()
         save_checkpoint(model, processor, root / 'starting_model', metadata={'task': str(task.root)})
+        if algorithm == 'birdnn_snes':
+            from .birdnn_adapter import repair_head
+            summary = repair_head(root, model, processor, task, selection=selection,
+                parameters=parameters, training_data=training_data, batch_size=batch_size,
+                device=device, seed=seed, radius=radius, max_evaluations=max_evaluations,
+                config=algorithm_config, objective=objective)
+            freeze(root, model, processor, metadata={'algorithm': algorithm, 'selected': 'validation'})
+            write_json(root / 'summary.json', summary)
+            return root
         # Always use the complete validation split; diagnostic choices never change this dataset.
         evaluator = ValidationEvaluator(model, task.data.dataset('validation', processor), device=device,
             batch_size=batch_size, log_path=root / 'logs/validation.jsonl',
