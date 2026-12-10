@@ -1,0 +1,4 @@
+{
+  "description": "Gen12 SNES with activation whitening and cross-entropy fitness; checkpoint + selection + data interface",
+  "interface": "checkpoint"
+}

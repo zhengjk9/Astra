@@ -1,0 +1,4 @@
+{
+  "description": "GPU Adam gradient optimization of externally selected weights; train or diagnostic data",
+  "interface": "gradient"
+}

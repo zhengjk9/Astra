@@ -1,0 +1,4 @@
+{
+  "description": "Differential Evolution: DE/rand/1/bin, synchronous generations and strict greedy selection",
+  "reference": "https://doi.org/10.1023/A:1008202821328"
+}

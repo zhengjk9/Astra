@@ -1,0 +1,11 @@
+# Install a matched torch/torchvision build for the target CUDA environment first.
+torch>=2.6
+torchvision>=0.21
+transformers==4.57.1
+accelerate>=1.10,<2
+numpy>=1.26
+Pillow>=10
+safetensors>=0.5
+pyarrow>=17
+pytest>=8
+scipy>=1.10

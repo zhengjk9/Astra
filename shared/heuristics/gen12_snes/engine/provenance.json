@@ -1,0 +1,15 @@
+{
+  "source_directory": "mnist_gen12_global_snes",
+  "source_sha256": {
+    "gen12/snes.py": "1ea68dbeb7e1fb7f15d717536d6ed024ad38ef178b61b8c2c77ec8f79d6a73c1",
+    "gen12/coordinates.py": "bc55f729594f5f29afdafa293aafc104640d458ee24d98d8535cb584b3dbeea4",
+    "gen9/model.py": "b265bdee59eeb9bc569c97cce9b2547f150c98737694abc13c403b68d0e3aec4",
+    "gen9/optimizers.py": "dc0a0b1054656c706c7c46bb4fef3bf6ac4b9e595391e462e48b787c37324e64",
+    "gen11/selection.py": "e62b400bdc40453a40bd8b4ecb63869a3319913bf170123a4d2f1f335ca6c261"
+  },
+  "notes": [
+    "SNES update, rank utility, and whitening/cache math retained.",
+    "Permission pool sizes generalized; arbitrary masks use explicit raw coordinates.",
+    "Checkpoint/data/CLI and output bookkeeping adapted; no historical campaigns copied."
+  ]
+}

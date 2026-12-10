@@ -1,0 +1,53 @@
+# Python bytecode and tool caches.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.ipynb_checkpoints/
+
+# Test coverage output.
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Local environments and packaging output.
+.venv/
+.venv-*/
+venv/
+.conda/
+*.egg-info/
+build/
+dist/
+*.whl
+
+# Local secrets and Codex account/runtime state.
+.env
+.env.*
+!.env.example
+auth.json
+.codex/
+codex_home/
+
+# Model weights, exported networks, and generated tensor arrays.
+# Dataset and experiment directories are ignored in each subproject.
+# Gitignore matches paths, not file sizes.
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npy
+*.npz
+*.onnx
+*.gguf
+
+# Logs, temporary files, and editor/OS leftovers.
+*.log
+*.tmp
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db

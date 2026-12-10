@@ -1,0 +1,16 @@
+{
+  "original_package": "gen12_snes",
+  "engine_source_sha256": {
+    "coordinates.py": "499fb77d022ad77e07e800a9e831df4ad32f7ea0159e79d1a45edc0b7b22f1f9",
+    "selection.py": "e3cead2ed1f9573ac30b9df1d4e0ff2042cf92f2c9e27fd619f4db797f8cd6ed",
+    "audit.py": "26b6bbc9a7dcbd77f7d2dd4db75f781636ee9ad527112ceb78ae761eac4aab30",
+    "snes.py": "b5b231c08bd710ba45781d31d77a8a46998bc851a271948f73140b8c0ac415ee",
+    "test_minimal.py": "1a024ad166817ecca5e9fa588d5b23c875d34ea8685a871c46aa0bd97a7e3f3a",
+    "run.py": "bf4caaf45b887d5047380f9c378a614b681aa8d5ef82fde9c55929b183dd88b4",
+    "__init__.py": "5d5324b726ca4597e6c896137edf3e2f7178bda1a47379f5c8c5dab8a3aef415",
+    "model.py": "bfb14a8e17ae61737ebbb89d8a7a07b5c3c8eed44bdbc25aa527ba46a2ade415",
+    "utilities.py": "6ecfa41211b04c494c393f30d7d7f276f6b13e7291e2a2b49fa06de0e838be88",
+    "io.py": "6720be9393c51d53f2d78651d3c10183800277b28fa61372d376939be9565584"
+  },
+  "note": "Legacy source identity retained for strict resume migration. Algorithm core unchanged; run.py packaging/import and resume plumbing changed; tests moved to mnist/tests. No root-level compatibility package."
+}

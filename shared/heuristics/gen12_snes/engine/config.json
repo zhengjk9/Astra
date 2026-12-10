@@ -1,0 +1,15 @@
+{
+  "geometry": "whiten",
+  "cache_mode": "fused",
+  "gram_ridge_fraction": 0.03,
+  "activation_floor": 0.05,
+  "hidden_response_scale": 1.0,
+  "head_response_scale": 1.0,
+  "hidden_target": "unit",
+  "sigma": 0.06,
+  "sigma_min": 0.00001,
+  "sigma_max": 2.0,
+  "population": 64,
+  "eta_mu": 1.0,
+  "phases": []
+}
